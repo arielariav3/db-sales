@@ -48,8 +48,13 @@ app.get('/', async (c) => {
     <tr>
       <td>${r.sale_date}</td>
       <td>$${r.amount}</td>
-      <!-- (6) the delete button goes here -->
-    </tr>
+      <td>
+        <form method="post" action="/delete">
+          <input type="hidden" name="sale_date" value="${r.sale_date}" />
+          <button>delete</button>
+        </form>
+      </td>
+          </tr>
   `).join('')
     // (7) the total query goes here
   return c.html(layout(`
